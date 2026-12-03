@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -17,18 +18,21 @@
   --texto: #49352f;
 }
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   background: var(--fundo);
   color: var(--texto);
   font-family: Georgia, serif;
 }
+
 header {
   background: linear-gradient(135deg,#4b1825,#852c40);
   color: white;
   text-align: center;
   padding: 65px 20px 45px;
 }
+
 header h1 {
   font-family: 'Style Script', cursive !important;
   font-size: clamp(42px,10vw,68px);
@@ -36,7 +40,9 @@ header h1 {
   font-style: normal;
   margin: 10px 0;
 }
+
 header p { font-family: Arial,sans-serif; }
+
 .perfil {
   background: #f4e2d9;
   border: 1px solid #e4c9b8;
@@ -48,11 +54,13 @@ header p { font-family: Arial,sans-serif; }
   position: relative;
   line-height: 1.8;
 }
+
 main {
   max-width: 1100px;
   margin: auto;
   padding: 0 18px 35px;
 }
+
 h2 {
   color: var(--vinho);
   font-size: 27px;
@@ -62,11 +70,13 @@ h2 {
   padding-bottom: 10px;
   margin-top: 38px;
 }
+
 .produtos {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
   gap: 17px;
 }
+
 .card {
   background: white;
   border: 1px solid #eddfd3;
@@ -75,6 +85,7 @@ h2 {
   text-align: center;
   box-shadow: 0 3px 12px #6c3b2410;
 }
+
 .foto {
   width: 100%;
   height: 165px;
@@ -82,6 +93,7 @@ h2 {
   border-radius: 10px;
   background: #f8eee6;
 }
+
 .sem-foto {
   height: 165px;
   display: grid;
@@ -90,17 +102,21 @@ h2 {
   border-radius: 10px;
   font-size: 55px;
 }
+
 .card h3 { margin: 13px 0 6px; }
+
 .card p {
   font-family: Arial,sans-serif;
   font-size: 14px;
   line-height: 1.5;
 }
+
 .preco {
   color: var(--vinho);
   font-size: 20px;
   font-weight: bold;
 }
+
 .botao {
   display: block;
   background: var(--vinho);
@@ -112,7 +128,49 @@ h2 {
   font-size: 14px;
   margin-top: 12px;
 }
+
 .botao:hover { background: #5b1729; }
+
+/* BOTÃO DE CONFIRMAÇÃO */
+.botao-reserva {
+  display: block;
+  width: 100%;
+  background: #f4e9df;
+  color: var(--vinho);
+  border: 1px solid #d9b99e;
+  padding: 12px 8px;
+  border-radius: 9px;
+  font-family: Arial,sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.botao-reserva:hover:not(:disabled) {
+  background: #ead5c7;
+}
+
+.botao-reserva:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.botao-reserva.comprado {
+  background: #e5eee3;
+  color: #42613e;
+  border-color: #c5d8c0;
+}
+
+.status-reserva {
+  font-family: Arial,sans-serif;
+  font-size: 12px;
+  margin: 8px 0 0;
+  color: #42613e;
+  min-height: 15px;
+}
+
 footer {
   margin-top: 35px;
   background: #f2dcd5;
@@ -124,6 +182,7 @@ footer {
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -141,7 +200,7 @@ footer {
   <div class="produtos">
 
     <!-- PRESENTE 1 - SMARTWATCH -->
-    <article class="card">
+    <article class="card" data-presente-id="amigo-smartwatch">
       <img class="foto"
            src="IMG-20261202-WA0017.jpg"
            alt="Relógio Digital S6 Haylou">
@@ -156,24 +215,39 @@ footer {
          rel="noopener noreferrer">
         Ver na loja
       </a>
+
+      <button class="botao-reserva" disabled>
+        Verificando disponibilidade...
+      </button>
+      <p class="status-reserva"></p>
     </article>
 
-    <!-- ESPAÇO VAZIO 2 -->
-    <article class="card">
+    <!-- PRESENTE 2 -->
+    <article class="card" data-presente-id="amigo-presente-2">
       <div class="sem-foto">🧸</div>
       <h3>Nome do presente</h3>
       <p>Escreva aqui uma descrição.</p>
       <div class="preco">R$ 00,00</div>
       <a class="botao" href="#" target="_blank">Ver presente</a>
+
+      <button class="botao-reserva" disabled>
+        Verificando disponibilidade...
+      </button>
+      <p class="status-reserva"></p>
     </article>
 
-    <!-- ESPAÇO VAZIO 3 -->
-    <article class="card">
+    <!-- PRESENTE 3 -->
+    <article class="card" data-presente-id="amigo-presente-3">
       <div class="sem-foto">🎁</div>
       <h3>Nome do presente</h3>
       <p>Escreva aqui uma descrição.</p>
       <div class="preco">R$ 00,00</div>
       <a class="botao" href="#" target="_blank">Ver presente</a>
+
+      <button class="botao-reserva" disabled>
+        Verificando disponibilidade...
+      </button>
+      <p class="status-reserva"></p>
     </article>
 
   </div>
@@ -184,7 +258,7 @@ footer {
   <div class="produtos">
 
     <!-- PRESENTE 1 - GLOSS -->
-    <article class="card">
+    <article class="card" data-presente-id="natal-gloss">
       <img class="foto"
            src="IMG_20261202_011613.jpg"
            alt="Gloss Labial Surpresa Toy Story 5">
@@ -199,10 +273,15 @@ footer {
          rel="noopener noreferrer">
         Ver na Shopee
       </a>
+
+      <button class="botao-reserva" disabled>
+        Verificando disponibilidade...
+      </button>
+      <p class="status-reserva"></p>
     </article>
 
     <!-- PRESENTE 2 - MINI CÂMERA -->
-    <article class="card">
+    <article class="card" data-presente-id="natal-mini-camera">
       <img class="foto"
            src="IMG-20261202-WA0004.jpg"
            alt="Mini Câmera Retrô">
@@ -217,15 +296,25 @@ footer {
          rel="noopener noreferrer">
         Ver na Shopee
       </a>
+
+      <button class="botao-reserva" disabled>
+        Verificando disponibilidade...
+      </button>
+      <p class="status-reserva"></p>
     </article>
 
-    <!-- ESPAÇO VAZIO 3 -->
-    <article class="card">
+    <!-- PRESENTE 3 -->
+    <article class="card" data-presente-id="natal-presente-3">
       <div class="sem-foto">🕯️</div>
       <h3>Nome do presente</h3>
       <p>Escreva aqui uma descrição.</p>
       <div class="preco">R$ 00,00</div>
       <a class="botao" href="#" target="_blank">Ver presente</a>
+
+      <button class="botao-reserva" disabled>
+        Verificando disponibilidade...
+      </button>
+      <p class="status-reserva"></p>
     </article>
 
   </div>
@@ -239,6 +328,172 @@ footer {
   </p>
   🎄 ✨ 🎄
 </footer>
+
+<script>
+/* CONFIGURAÇÃO DO SUPABASE */
+const SUPABASE_URL = "https://xxyggebkkrmypeairjke.supabase.co";
+const SUPABASE_KEY = "sb_publishable_EMG25auFYXFuTY2pu_jBmA_0AGts32D";
+
+const TABELA = "presentes_comprados";
+
+const CABECALHOS = {
+  "apikey": SUPABASE_KEY,
+  "Authorization": "Bearer " + SUPABASE_KEY
+};
+
+const cartoes = document.querySelectorAll("[data-presente-id]");
+
+/* MARCA UM PRESENTE COMO COMPRADO */
+function marcarComprado(cartao) {
+  const botao = cartao.querySelector(".botao-reserva");
+  const status = cartao.querySelector(".status-reserva");
+
+  botao.textContent = "✓ Presente já escolhido!";
+  botao.classList.add("comprado");
+  botao.disabled = true;
+
+  status.textContent = "Este presente já foi reservado ❤️";
+}
+
+/* MOSTRA QUE O PRESENTE ESTÁ DISPONÍVEL */
+function marcarDisponivel(cartao) {
+  const botao = cartao.querySelector(".botao-reserva");
+  const status = cartao.querySelector(".status-reserva");
+
+  botao.textContent = "♡ Já comprei este presente";
+  botao.classList.remove("comprado");
+  botao.disabled = false;
+
+  status.textContent = "";
+}
+
+/* CONSULTA TODOS OS PRESENTES RESERVADOS */
+async function atualizarPresentes() {
+  try {
+    const resposta = await fetch(
+      `${SUPABASE_URL}/rest/v1/${TABELA}?select=presente_id`,
+      {
+        method: "GET",
+        headers: CABECALHOS,
+        cache: "no-store"
+      }
+    );
+
+    if (!resposta.ok) {
+      throw new Error("Não foi possível consultar os presentes.");
+    }
+
+    const dados = await resposta.json();
+
+    const comprados = new Set(
+      dados.map(item => item.presente_id)
+    );
+
+    cartoes.forEach(cartao => {
+      const id = cartao.dataset.presenteId;
+
+      if (comprados.has(id)) {
+        marcarComprado(cartao);
+      } else {
+        marcarDisponivel(cartao);
+      }
+    });
+
+  } catch (erro) {
+    console.error(erro);
+
+    cartoes.forEach(cartao => {
+      const botao = cartao.querySelector(".botao-reserva");
+      const status = cartao.querySelector(".status-reserva");
+
+      botao.disabled = true;
+      botao.textContent = "Indisponível para consulta";
+      status.textContent = "Tente novamente em instantes.";
+    });
+  }
+}
+
+/* RESERVA UM PRESENTE */
+async function reservarPresente(cartao) {
+  const botao = cartao.querySelector(".botao-reserva");
+  const status = cartao.querySelector(".status-reserva");
+  const id = cartao.dataset.presenteId;
+
+  if (botao.disabled) return;
+
+  const confirmar = confirm(
+    "Tem certeza que deseja marcar este presente como comprado?\n\n" +
+    "Essa ação é permanente e não poderá ser desfeita."
+  );
+
+  if (!confirmar) return;
+
+  botao.disabled = true;
+  botao.textContent = "Registrando compra...";
+  status.textContent = "Aguarde um instante...";
+
+  try {
+    const resposta = await fetch(
+      `${SUPABASE_URL}/rest/v1/${TABELA}`,
+      {
+        method: "POST",
+        headers: {
+          ...CABECALHOS,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({
+          presente_id: id
+        })
+      }
+    );
+
+    if (resposta.ok) {
+      marcarComprado(cartao);
+      await atualizarPresentes();
+
+    } else if (resposta.status === 409) {
+      /* OUTRA PESSOA RESERVOU PRIMEIRO */
+      await atualizarPresentes();
+
+      alert(
+        "Outra pessoa já escolheu esse presente! ❤️"
+      );
+
+    } else {
+      throw new Error("Não foi possível registrar a reserva.");
+    }
+
+  } catch (erro) {
+    console.error(erro);
+
+    botao.disabled = false;
+    botao.textContent = "♡ Tentar novamente";
+    status.textContent = "Não foi possível registrar. Tente novamente.";
+
+    alert(
+      "Não conseguimos registrar sua confirmação. " +
+      "Verifique sua conexão e tente novamente."
+    );
+  }
+}
+
+/* CONFIGURA OS BOTÕES */
+cartoes.forEach(cartao => {
+  const botao = cartao.querySelector(".botao-reserva");
+
+  botao.addEventListener("click", () => {
+    reservarPresente(cartao);
+  });
+});
+
+/* PRIMEIRA CONSULTA */
+atualizarPresentes();
+
+/* ATUALIZA AUTOMATICAMENTE A CADA 5 SEGUNDOS */
+setInterval(atualizarPresentes, 5000);
+
+</script>
 
 </body>
 </html>
